@@ -3,12 +3,12 @@
  * Plugin Name: Appfolio Listifier Free
  * Plugin URI: https://www.asiandevs.com/appfolio-listifier
  * Description: Display your AppFolio property listings in a beautiful, customizable way with modern design or iframe fallback.
- * Version: 1.0.1
+ * Version: 1.0.3
  * Author: Appfolio Listifier
  * Author URI: https://appfolio.lemonsqueezy.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: appfolio-listifier
+ * Text Domain: appfolio-listifier-free
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 
 // Define constants only once
 if (!defined('AFSC_VERSION')) {
-    define('AFSC_VERSION', '1.0.1');
+    define('AFSC_VERSION', '1.0.3');
 }
 if (!defined('AFSC_PLUGIN_URL')) {
     define('AFSC_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -40,9 +40,8 @@ require_once AFSC_PLUGIN_DIR . 'inc/simple_html_dom.php';
 add_action('plugins_loaded', 'afsc_load_plugin');
 
 function afsc_load_plugin() {
-    // Load text domain for translations
-    load_plugin_textdomain('appfolio-listifier', false, dirname(plugin_basename(__FILE__)) . '/languages');
-    
+    // Translations load automatically for WordPress.org–hosted plugins (WP 4.6+); /languages is optional for overrides.
+
     // Include required files
     require_once AFSC_PLUGIN_DIR . 'inc/listings.php';
     require_once AFSC_PLUGIN_DIR . 'inc/functions-front.php';
@@ -64,8 +63,8 @@ function afsc_admin_menu() {
     require_once AFSC_PLUGIN_DIR . 'admin/settings.php';
     
     add_menu_page(
-        __('AppFolio Listifier Free', 'appfolio-listifier'),
-        __('AppFolio', 'appfolio-listifier'),
+        __('AppFolio Listifier Free', 'appfolio-listifier-free'),
+        __('AppFolio', 'appfolio-listifier-free'),
         'manage_options',
         'afsc',
         'afsc_listifier_free_settings_page',

@@ -1,4 +1,5 @@
 <?php
+// phpcs:ignoreFile -- Bundled simple_html_dom (MIT); upstream is not written to WordPress coding standards.
 /**
  * Website: http://sourceforge.net/projects/simplehtmldom/
  * Additional projects: http://sourceforge.net/projects/debugobject/
@@ -20,6 +21,10 @@
  *
  * Version Rev. 1.9.1 (291)
  */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 // Prevent loading if already loaded by another plugin
 if (class_exists('simple_html_dom')) {

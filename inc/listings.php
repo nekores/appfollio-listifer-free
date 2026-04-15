@@ -25,7 +25,7 @@ if (!function_exists('afsc_display_all_listings')) {
 
         $afsc_url = get_option('afsc_appfolio_url');
         if (!$afsc_url) {
-            return '<div class="afsc-error"><p>' . esc_html__('AppFolio URL is not configured. Please contact the site administrator.', 'appfolio-listifier') . '</p></div>';
+            return '<div class="afsc-error"><p>' . esc_html__('AppFolio URL is not configured. Please contact the site administrator.', 'appfolio-listifier-free') . '</p></div>';
         }
 
         // If iframe mode, return the AppFolio embed code
@@ -75,9 +75,9 @@ if (!function_exists('afsc_display_all_listings')) {
             if ($filter_min_rent === '1') {
                 $filter_html .= '
                     <div class="afsc-filter-group">
-                        <span class="afsc-filter-label">' . esc_html__('Min Rent', 'appfolio-listifier') . '</span>
+                        <span class="afsc-filter-label">' . esc_html__('Min Rent', 'appfolio-listifier-free') . '</span>
                         <select class="afsc-filter afsc-min-rent">
-                            <option value="">' . esc_html__('Any', 'appfolio-listifier') . '</option>
+                            <option value="">' . esc_html__('Any', 'appfolio-listifier-free') . '</option>
                         </select>
                     </div>';
             }
@@ -85,9 +85,9 @@ if (!function_exists('afsc_display_all_listings')) {
             if ($filter_max_rent === '1') {
                 $filter_html .= '
                     <div class="afsc-filter-group">
-                        <span class="afsc-filter-label">' . esc_html__('Max Rent', 'appfolio-listifier') . '</span>
+                        <span class="afsc-filter-label">' . esc_html__('Max Rent', 'appfolio-listifier-free') . '</span>
                         <select class="afsc-filter afsc-max-rent">
-                            <option value="">' . esc_html__('Any', 'appfolio-listifier') . '</option>
+                            <option value="">' . esc_html__('Any', 'appfolio-listifier-free') . '</option>
                         </select>
                     </div>';
             }
@@ -95,10 +95,10 @@ if (!function_exists('afsc_display_all_listings')) {
             if ($filter_beds === '1') {
                 $filter_html .= '
                     <div class="afsc-filter-group">
-                        <span class="afsc-filter-label">' . esc_html__('Bedrooms', 'appfolio-listifier') . '</span>
+                        <span class="afsc-filter-label">' . esc_html__('Bedrooms', 'appfolio-listifier-free') . '</span>
                         <select class="afsc-filter afsc-beds">
-                            <option value="">' . esc_html__('Any', 'appfolio-listifier') . '</option>
-                            <option value="0">' . esc_html__('Studio', 'appfolio-listifier') . '</option>
+                            <option value="">' . esc_html__('Any', 'appfolio-listifier-free') . '</option>
+                            <option value="0">' . esc_html__('Studio', 'appfolio-listifier-free') . '</option>
                             <option value="1">1+</option>
                             <option value="2">2+</option>
                             <option value="3">3+</option>
@@ -111,9 +111,9 @@ if (!function_exists('afsc_display_all_listings')) {
             if ($filter_baths === '1') {
                 $filter_html .= '
                     <div class="afsc-filter-group">
-                        <span class="afsc-filter-label">' . esc_html__('Bathrooms', 'appfolio-listifier') . '</span>
+                        <span class="afsc-filter-label">' . esc_html__('Bathrooms', 'appfolio-listifier-free') . '</span>
                         <select class="afsc-filter afsc-baths">
-                            <option value="">' . esc_html__('Any', 'appfolio-listifier') . '</option>
+                            <option value="">' . esc_html__('Any', 'appfolio-listifier-free') . '</option>
                             <option value="1">1+</option>
                             <option value="2">2+</option>
                             <option value="3">3+</option>
@@ -124,18 +124,18 @@ if (!function_exists('afsc_display_all_listings')) {
             if ($filter_pets === '1') {
                 $filter_html .= '
                     <div class="afsc-filter-group">
-                        <span class="afsc-filter-label">' . esc_html__('Pet Policy', 'appfolio-listifier') . '</span>
+                        <span class="afsc-filter-label">' . esc_html__('Pet Policy', 'appfolio-listifier-free') . '</span>
                         <select class="afsc-filter afsc-pets">
-                            <option value="">' . esc_html__('Any', 'appfolio-listifier') . '</option>
-                            <option value="yes">' . esc_html__('Pets Allowed', 'appfolio-listifier') . '</option>
-                            <option value="no">' . esc_html__('No Pets', 'appfolio-listifier') . '</option>
+                            <option value="">' . esc_html__('Any', 'appfolio-listifier-free') . '</option>
+                            <option value="yes">' . esc_html__('Pets Allowed', 'appfolio-listifier-free') . '</option>
+                            <option value="no">' . esc_html__('No Pets', 'appfolio-listifier-free') . '</option>
                         </select>
                     </div>';
             }
             
             $filter_html .= '
                     <button type="button" class="afsc-reset-filters">
-                        <i class="fas fa-undo"></i> ' . esc_html__('Reset', 'appfolio-listifier') . '
+                        <i class="fas fa-undo"></i> ' . esc_html__('Reset', 'appfolio-listifier-free') . '
                     </button>
                 </div>
             ';
@@ -166,23 +166,23 @@ if (!function_exists('afsc_display_all_listings')) {
                 <div class="afsc-listings-wrapper"></div>
                 <div class="afsc-no-results" style="display: none;">
                     <i class="fas fa-search"></i>
-                    <p>' . esc_html__('No listings found matching your criteria.', 'appfolio-listifier') . '</p>
+                    <p>' . esc_html__('No listings found matching your criteria.', 'appfolio-listifier-free') . '</p>
                 </div>
                 <div class="afsc-pagination" style="display: none;"></div>
                 <div class="afsc-load-more" style="display: none;">
                     <button type="button" class="afsc-btn afsc-btn-load-more">
-                        <i class="fas fa-plus"></i> ' . esc_html__('Load More', 'appfolio-listifier') . '
+                        <i class="fas fa-plus"></i> ' . esc_html__('Load More', 'appfolio-listifier-free') . '
                     </button>
                 </div>
                 <div class="afsc-scroll-loading" style="display: none;">
                     <div class="afsc-spinner-small"></div>
-                    <span>' . esc_html__('Loading more listings...', 'appfolio-listifier') . '</span>
+                    <span>' . esc_html__('Loading more listings...', 'appfolio-listifier-free') . '</span>
                 </div>
             </div>
             <div class="afsc-single-wrapper" style="display: none;"></div>
             <div class="afsc-loading afsc-loading-circular" style="display: none;">
                 <div class="afsc-spinner"></div>
-                <p>' . esc_html__('Loading listings...', 'appfolio-listifier') . '</p>
+                <p>' . esc_html__('Loading listings...', 'appfolio-listifier-free') . '</p>
             </div>
             <div class="afsc-loading afsc-loading-skeleton" style="display: none;">
                 <div class="afsc-skeleton-grid">

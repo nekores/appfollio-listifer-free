@@ -2,8 +2,8 @@
 Contributors: appfoliolistifier
 Tags: appfolio, property listings, real estate, rentals, property management
 Requires at least: 6.0
-Tested up to: 6.8
-Stable tag: 1.0.1
+Tested up to: 6.9
+Stable tag: 1.0.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -36,7 +36,7 @@ Appfolio Listifier Free is a WordPress plugin that integrates AppFolio property 
 
 == Installation ==
 
-1. Upload the plugin files to `/wp-content/plugins/appfolio-listifier/` directory, or install the plugin through the WordPress plugins screen directly.
+1. Upload the plugin files to `/wp-content/plugins/appfolio-listifier-free/` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Go to 'AppFolio' in the admin menu.
 4. Enter your AppFolio URL (e.g., https://yourcompany.appfolio.com).
@@ -92,6 +92,18 @@ This plugin:
 
 == Changelog ==
 
+= 1.0.3 =
+* Admin: verify settings form with `check_admin_referer()` before saving; add translators comment for version string.
+* Front: sanitize/unslash `$_POST` for AJAX; use `wp_strip_all_tags()` for phone text.
+* Bundled `simple_html_dom.php`: ABSPATH guard; PHPCS ignore file for upstream library.
+* Remove redundant `load_plugin_textdomain()` (WordPress.org loads translations automatically since WP 4.6).
+* Uninstall: use prefixed loop variable for PHPCS.
+
+= 1.0.2 =
+* Text domain set to `appfolio-listifier-free` to match the WordPress.org plugin slug.
+* Add `languages` directory for translations.
+* Readme: Tested up to WordPress 6.9.
+
 = 1.0.1 =
 * Use a unique admin settings callback so the Free settings screen always loads (avoids conflict if another plugin defined the old function name first).
 
@@ -108,6 +120,12 @@ This plugin:
 * Custom CSS support
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Plugin Check / coding standards fixes.
+
+= 1.0.2 =
+WordPress.org compatibility: text domain matches slug, languages folder present, tested up to 6.9.
 
 = 1.0.1 =
 Admin fix: Free plugin settings (including Upgrade tab) always load even if another plugin used the same internal function name.

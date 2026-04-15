@@ -31,6 +31,6 @@ $afsc_options = array(
     'afsc_custom_css',
 );
 
-foreach ($afsc_options as $option) {
-    delete_option($option);
+foreach ($afsc_options as $afsc_option_name) {
+    delete_option($afsc_option_name);
 }

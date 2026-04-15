@@ -14,14 +14,15 @@ if (!function_exists('afsc_get_listing_detail')) {
         $response = array();
 
         // Verify nonce
-        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'afsc_ajax_nonce')) {
+        $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+        if (empty($nonce) || !wp_verify_nonce($nonce, 'afsc_ajax_nonce')) {
             $response['error'] = 'Security check failed';
             wp_send_json_error($response);
             exit;
         }
 
-        $listing_id = isset($_POST['listing_id']) ? sanitize_text_field($_POST['listing_id']) : '';
-        $listing_name = isset($_POST['listing_name']) ? sanitize_text_field($_POST['listing_name']) : '';
+        $listing_id = isset($_POST['listing_id']) ? sanitize_text_field(wp_unslash($_POST['listing_id'])) : '';
+        $listing_name = isset($_POST['listing_name']) ? sanitize_text_field(wp_unslash($_POST['listing_name'])) : '';
 
         if (empty($listing_id)) {
             $response['error'] = 'Listing ID is required';
@@ -199,7 +200,7 @@ if (!function_exists('afsc_get_listing_detail')) {
                 if ($phone_el) {
                     $phone_html = $phone_el->innertext;
                     $phone_html = preg_replace('#<a[^>]*>.*?</a>#s', '', $phone_html);
-                    $phone = strip_tags($phone_html);
+                    $phone = wp_strip_all_tags($phone_html);
                 }
             }
         }
